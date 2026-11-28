@@ -3,9 +3,9 @@ import { useRef } from 'react';
 import { User, GraduationCap, Target, Code2 } from 'lucide-react';
 
 const STATS = [
-  { icon: Code2, label: 'Projets', value: '4+' },
-  { icon: GraduationCap, label: 'Formations', value: '3' },
-  { icon: Target, label: 'Technologies', value: '15+' },
+  { icon: Code2, label: 'Projets', value: '5+' },
+  { icon: GraduationCap, label: 'Formations & Stages', value: '3' },
+  { icon: Target, label: 'Technologies', value: '20+' },
 ];
 
 export default function About() {
@@ -64,7 +64,7 @@ export default function About() {
               <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden ring-2 ring-accent-cyan/30 glow-cyan">
                 <img
                   src="/images/profile.jpg"
-                  alt="Photo de profil"
+                  alt="Mohamed Taha Jamal Idrissi"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -76,21 +76,20 @@ export default function About() {
             {/* Bio Content */}
             <div className="flex-1 text-center lg:text-left">
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-4">
-                Étudiant en Développement Logiciel & Réseaux
+                Élève Ingénieur en Génie Informatique & Développeur Full-Stack
               </h3>
               <p className="text-slate-400 leading-relaxed mb-6">
-                Passionné par le développement logiciel et les réseaux informatiques,
-                je combine des compétences solides en programmation (C++, C#, JavaScript)
-                avec une expertise en administration réseau (Cisco, Wireshark).
-                Mon parcours académique m'a permis de réaliser des projets concrets allant
-                des applications desktop aux applications web en passant par la simulation
-                de réseaux complexes.
+                Actuellement en 2ème année du cycle d'ingénieur (CI2) à l'ISMAGI Rabat,
+                je conçois et développe des applications web et logicielles complètes.
+                Mon parcours combine une solide maîtrise du développement Full-Stack
+                (Laravel, React, ASP.NET Core, C++) avec des compétences en administration
+                réseau (Cisco, Wireshark) et conteneurisation Docker.
               </p>
               <p className="text-slate-400 leading-relaxed mb-8">
-                Je suis constamment à la recherche de nouveaux défis techniques et
-                d'opportunités pour mettre mes compétences au service de projets innovants.
-                Mon approche allie rigueur technique et créativité pour concevoir des
-                solutions efficaces et élégantes.
+                Fort d'un stage technique réalisé au sein du Ministère de l'Aménagement
+                du Territoire National, de l'Urbanisme, de l'Habitat et de la Politique
+                de la Ville, je m'intéresse également à l'intelligence artificielle et à
+                l'analyse de données pour bâtir des solutions performantes et évolutives.
               </p>
 
               {/* Stats */}

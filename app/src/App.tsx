@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import Parcours from './sections/Parcours';
 import Navigation from './sections/Navigation';
 import Hero from './sections/Hero';
 import About from './sections/About';
@@ -34,6 +35,7 @@ export default function App() {
       <main className="relative z-10">
         <Hero />
         <About />
+        <Parcours />
         <Skills />
         <Projects />
         <Contact />

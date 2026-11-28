@@ -17,7 +17,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-8"
         >
           <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          <span className="text-sm text-slate-300">Rabat-Salé-Kénitra</span>
+          <span className="text-sm text-slate-300">Élève Ingénieur • Rabat / Témara</span>
         </motion.div>
 
         {/* Main Title */}
@@ -27,9 +27,8 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight"
         >
-          <span className="text-gradient">Full-Stack</span>
-          <br />
-          <span className="text-white">Developer</span>
+          <span className="text-gradient">Taha</span>{' '}
+          <span className="text-white">Idrissi</span>
         </motion.h1>
 
         {/* Subtitle */}
@@ -37,18 +36,18 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="text-lg sm:text-xl text-slate-400 mb-4 max-w-2xl mx-auto"
+          className="text-lg sm:text-xl text-slate-300 mb-4 max-w-2xl mx-auto font-medium"
         >
-          Développeur Full-Stack & Réseaux
+          Développeur Full-Stack & Élève Ingénieur en Génie Informatique
         </motion.p>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="text-slate-500 mb-10"
+          className="text-slate-400 mb-10 max-w-xl mx-auto"
         >
-          Passionné par le développement logiciel et l'administration réseau
+          Conception d'applications web modernes (Laravel, React, ASP.NET), architectures logicielles et administration réseau
         </motion.p>
 
         {/* Social Links */}
@@ -59,23 +58,27 @@ export default function Hero() {
           className="flex items-center justify-center gap-4 mb-12"
         >
           <a
-            href="https://github.com"
+            href="https://github.com/tahaidrissi20062006"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
             className="w-12 h-12 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-white hover:border-accent-cyan/50 transition-all duration-300 hover:glow-cyan"
           >
             <Github className="w-5 h-5" />
           </a>
           <a
-            href="https://linkedin.com"
+            // ضع رابط حسابك العام هنا مثل: https://www.linkedin.com/in/mohamed-taha-jamal-idrissi
+            href="https://www.linkedin.com/in/VOTRE-IDENTIFIANT"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn"
             className="w-12 h-12 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-white hover:border-accent-cyan/50 transition-all duration-300 hover:glow-cyan"
           >
             <Linkedin className="w-5 h-5" />
           </a>
           <a
             href="mailto:jamalidrissitaha07@gmail.com"
+            aria-label="Email"
             className="w-12 h-12 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-white hover:border-accent-cyan/50 transition-all duration-300 hover:glow-cyan"
           >
             <Mail className="w-5 h-5" />

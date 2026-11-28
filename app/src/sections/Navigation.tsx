@@ -5,6 +5,7 @@ import { Menu, X, Code2 } from 'lucide-react';
 const NAV_ITEMS = [
   { label: 'Accueil', href: '#hero' },
   { label: 'À propos', href: '#about' },
+  { label: 'Parcours', href: '#parcours' },
   { label: 'Compétences', href: '#skills' },
   { label: 'Projets', href: '#projects' },
   { label: 'Contact', href: '#contact' },
@@ -54,7 +55,7 @@ export default function Navigation() {
               <Code2 className="w-5 h-5 text-white" />
             </div>
             <span className="font-display font-bold text-xl text-white group-hover:text-accent-cyan transition-colors">
-              Portfolio
+              Taha<span className="text-accent-cyan">.dev</span>
             </span>
           </a>
 
@@ -76,6 +77,7 @@ export default function Navigation() {
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden p-2 text-white hover:bg-white/10 rounded-lg transition-colors"
+            aria-label="Menu"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

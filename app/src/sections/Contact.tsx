@@ -6,19 +6,20 @@ const SOCIAL_LINKS = [
   {
     icon: Github,
     label: 'GitHub',
-    href: 'https://github.com',
+    href: 'https://github.com/tahaidrissi20062006',
     color: 'hover:text-white',
   },
   {
     icon: Linkedin,
     label: 'LinkedIn',
-    href: 'https://linkedin.com',
+    // ضع رابط حسابك العام هنا مثل: https://www.linkedin.com/in/mohamed-taha-jamal-idrissi
+    href: 'https://www.linkedin.com/in/VOTRE-IDENTIFIANT',
     color: 'hover:text-[#0A66C2]',
   },
   {
     icon: FileText,
     label: 'CV',
-    href: '#',
+    href: '/images/cv-professionnel.pdf',
     color: 'hover:text-accent-cyan',
   },
 ];
@@ -28,16 +29,39 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate form submission
-    setTimeout(() => {
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: 'e13dc028-2be9-431b-99dd-501bfec09bd6',
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `Nouveau message depuis le Portfolio — ${formData.name}`,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setIsSubmitted(true);
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setIsSubmitted(false), 4000);
+      } else {
+        alert("Une erreur s'est produite lors de l'envoi.");
+      }
+    } catch {
+      alert("Erreur de connexion. Veuillez réessayer.");
+    } finally {
       setIsSubmitting(false);
-      setIsSubmitted(true);
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setIsSubmitted(false), 3000);
-    }, 1000);
+    }
   };
 
   return (
@@ -76,7 +100,7 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-slate-400 max-w-xl mx-auto"
           >
-            Intéressé par une collaboration ou une opportunité professionnelle ?
+            Intéressé par une collaboration, un stage ou une opportunité professionnelle ?
             N'hésitez pas à me contacter.
           </motion.p>
         </div>
@@ -116,7 +140,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <div className="text-sm text-slate-500 mb-1">Localisation</div>
-                    <span className="text-white">Rabat-Salé-Kénitra</span>
+                    <span className="text-white">Rabat / Témara, Maroc</span>
                   </div>
                 </div>
               </div>
@@ -143,15 +167,15 @@ export default function Contact() {
               {/* CV Download */}
               <div className="mt-8 pt-6 border-t border-white/10">
                 <a
-  href="/images/cv-professionnel.pdf"
-  download="cv-professionnel.pdf"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-gradient-f..."
->
-  <FileText className="w-5 h-5" />
-  <span>Télécharger mon CV</span>
-</a>
+                  href="/images/cv-professionnel.pdf"
+                  download="cv-professionnel.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-gradient-to-r from-accent-cyan to-accent-purple text-white font-medium hover:shadow-glow transition-all duration-300"
+                >
+                  <FileText className="w-5 h-5" />
+                  <span>Télécharger mon CV</span>
+                </a>
               </div>
             </div>
           </motion.div>
@@ -239,10 +263,10 @@ export default function Contact() {
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center">
-              <span className="text-white font-display font-bold text-sm">P</span>
+              <span className="text-white font-display font-bold text-sm">T</span>
             </div>
             <span className="text-slate-500 text-sm">
-              © 2025 Portfolio. Tous droits réservés.
+              © 2026 Mohamed Taha Jamal Idrissi. Tous droits réservés.
             </span>
           </div>
           <div className="flex items-center gap-6">

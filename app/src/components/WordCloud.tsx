@@ -9,9 +9,9 @@ interface WordData {
 }
 
 const SKILLS = [
-  'C++', 'C#', 'ASP.NET', 'SQL', 'MVC', 'React', 'Node.js',
-  'Python', 'Cisco', 'Wireshark', 'Packet Tracer', 'JavaScript',
-  'HTML/CSS', 'Git', 'TypeScript', 'Three.js', 'Tailwind',
+  'Laravel', 'PHP', 'React', 'TypeScript', 'C#', 'ASP.NET',
+  'C++', 'Python', 'MySQL', 'SQL Server', 'Docker', 'Git',
+  'Node.js', 'Tailwind', 'Three.js', 'Cisco', 'Wireshark', 'MVC',
 ];
 
 function createTextTexture(text: string, isHovered: boolean): THREE.CanvasTexture {
@@ -67,19 +67,20 @@ interface WordSpriteProps {
 
 function WordSprite({ word, index, isHovered, onHover, groupRotation }: WordSpriteProps) {
   const spriteRef = useRef<THREE.Sprite>(null);
-  const [texture, setTexture] = useState(() => createTextTexture(word.text, false));
+  const texture = useMemo(() => createTextTexture(word.text, isHovered), [word.text, isHovered]);
   const targetScale = useRef(1);
   const currentScale = useRef(1);
 
   useEffect(() => {
-    setTexture(createTextTexture(word.text, isHovered));
     targetScale.current = isHovered ? 1.5 : 1;
-  }, [isHovered, word.text]);
+    return () => {
+      texture.dispose();
+    };
+  }, [isHovered, texture]);
 
   useFrame(() => {
     if (!spriteRef.current) return;
 
-    // Smooth scale transition
     currentScale.current += (targetScale.current - currentScale.current) * 0.1;
     spriteRef.current.scale.set(
       2.5 * currentScale.current,
@@ -87,7 +88,6 @@ function WordSprite({ word, index, isHovered, onHover, groupRotation }: WordSpri
       1
     );
 
-    // Counter-rotate to keep text facing camera
     spriteRef.current.rotation.z = -groupRotation.current.y * 0.3;
   });
 
@@ -137,11 +137,9 @@ function WordCloudScene({ onWordHover }: { onWordHover: (word: string | null) =>
   useFrame((_, delta) => {
     if (!groupRef.current) return;
 
-    // Smooth mouse
     smoothMouseRef.current.x += (mouseRef.current.x - smoothMouseRef.current.x) * 0.05;
     smoothMouseRef.current.y += (mouseRef.current.y - smoothMouseRef.current.y) * 0.05;
 
-    // Rotate based on mouse + auto rotation
     groupRotation.current.y += delta * 0.1 + smoothMouseRef.current.x * 0.01;
     groupRotation.current.x += smoothMouseRef.current.y * 0.005;
 

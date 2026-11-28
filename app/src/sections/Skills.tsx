@@ -8,24 +8,24 @@ const SKILL_CATEGORIES = [
   {
     icon: Cpu,
     title: 'Langages',
-    skills: ['C++', 'C#', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
+    skills: ['PHP', 'C++', 'C#', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
     color: 'from-cyan-500 to-blue-500',
   },
   {
     icon: Globe,
-    title: 'Web',
-    skills: ['ASP.NET', 'React', 'Node.js', 'HTML/CSS', 'MVC', 'Tailwind'],
+    title: 'Web & Frameworks',
+    skills: ['Laravel', 'React', 'ASP.NET', 'Node.js', 'Tailwind', 'HTML/CSS'],
     color: 'from-purple-500 to-pink-500',
   },
   {
     icon: Database,
-    title: 'Base de données',
-    skills: ['SQL Server', 'MySQL', 'SQLite'],
+    title: 'Bases de données & DevOps',
+    skills: ['MySQL', 'SQL Server', 'SQLite', 'Docker', 'Git / GitHub'],
     color: 'from-emerald-500 to-teal-500',
   },
   {
     icon: Network,
-    title: 'Réseaux',
+    title: 'Réseaux & Systèmes',
     skills: ['Cisco', 'Wireshark', 'Packet Tracer', 'TCP/IP', 'VLAN', 'OSPF'],
     color: 'from-orange-500 to-red-500',
   },
@@ -95,7 +95,7 @@ export default function Skills() {
             className="text-slate-400 max-w-2xl mx-auto"
           >
             Un éventail de technologies maîtrisées, du développement logiciel
-            à l'administration réseau.
+            à l'administration réseau et le déploiement.
           </motion.p>
         </div>
 
