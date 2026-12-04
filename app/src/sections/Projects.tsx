@@ -180,7 +180,7 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Action Links */}
+               {/* Action Links */}
                 <div className="flex items-center gap-5 pt-2 border-t border-white/5">
                   {project.githubLink && (
                     <a
@@ -216,7 +216,9 @@ export default function Projects() {
                       <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                     </a>
                   )}
-                </div>
+                </div> {/* 1. Ferme Action Links */}
+              </div>   {/* 2. Ferme p-6 flex-1 flex flex-col justify-between */}
+
               {/* Glow Effect on Hover */}
               <div
                 className={`absolute -inset-px rounded-2xl bg-gradient-to-r ${project.color} opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500 -z-10`}
@@ -228,3 +230,4 @@ export default function Projects() {
     </section>
   );
 }
+              
