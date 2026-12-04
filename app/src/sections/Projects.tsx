@@ -12,6 +12,7 @@ interface ProjectItem {
   icon: LucideIcon;
   color: string;
   gradientBg: string;
+  urlLink?: string;
 }
 
 const PROJECTS: ProjectItem[] = [
@@ -22,7 +23,7 @@ const PROJECTS: ProjectItem[] = [
       "Plateforme web de magazine numérique complète avec gestion des rôles (administrateur et utilisateurs), publication d'articles par catégories, commentaires, listes de lecture et tableau de bord analytique.",
     technologies: ['Laravel', 'PHP', 'MySQL', 'Docker', 'Tailwind CSS'],
     image: '/images/project-magazine.jpg',
-    githubLink: 'https://github.com/tahaidrissi20062006/magazine-numerique',
+    urlLink: 'https://magazine-numerique-six.vercel.app/',
     icon: BookOpen,
     color: 'from-amber-500 to-rose-500',
     gradientBg: 'from-amber-500/10 to-rose-500/10',
