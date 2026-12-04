@@ -13,6 +13,7 @@ interface ProjectItem {
   color: string;
   gradientBg: string;
   urlLink?: string;
+
 }
 
 const PROJECTS: ProjectItem[] = [
@@ -192,6 +193,18 @@ export default function Projects() {
                       <span>Code GitHub</span>
                     </a>
                   )}
+                  {project.urlLink && (
+                    <a
+                      href={project.urlLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-accent-cyan hover:text-white transition-colors group/btn"
+                    >
+                      <Globe className="w-4 h-4" />
+                      <span>Voir le site</span>
+                      <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                    </a>
+                  )}
                   {project.pdfLink && (
                     <a
                       href={project.pdfLink}
@@ -204,8 +217,6 @@ export default function Projects() {
                     </a>
                   )}
                 </div>
-              </div>
-
               {/* Glow Effect on Hover */}
               <div
                 className={`absolute -inset-px rounded-2xl bg-gradient-to-r ${project.color} opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500 -z-10`}
