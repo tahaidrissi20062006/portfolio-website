@@ -40,9 +40,78 @@ const INITIAL_MESSAGE: ChatMessage = {
   id: 'welcome-msg',
   role: 'assistant',
   content:
-    "Bonjour ! Je suis le jumeau IA de Taha Idrissi. Posez-moi vos questions sur son parcours en Intelligence Artificielle, ses projets (FolioMind, HYDRO-MAROC, FraudShield SOC) ou téléchargez directement son CV.",
+    "Bonjour ! Je suis le jumeau IA de **Taha Idrissi**. Posez-moi vos questions sur son parcours en **Intelligence Artificielle**, ses projets (**FolioMind**, **HYDRO-MAROC**, **FraudShield SOC**) ou téléchargez directement son CV.",
   actionType: 'cv',
 };
+
+function renderInlineFormatting(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={index} className="font-semibold text-white">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('http://') || part.startsWith('https://')) {
+      const cleanUrl = part.replace(/[.,;!?]+$/, '');
+      return (
+        <a
+          key={index}
+          href={cleanUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent-cyan underline hover:text-cyan-300 break-all"
+        >
+          {cleanUrl}
+        </a>
+      );
+    }
+    return <span key={index}>{part}</span>;
+  });
+}
+
+function FormattedMessage({ content, isUser }: { content: string; isUser: boolean }) {
+  if (isUser) {
+    return (
+      <p dir="auto" className="leading-relaxed whitespace-pre-line">
+        {content}
+      </p>
+    );
+  }
+
+  const lines = content.split('\n');
+
+  return (
+    <div dir="auto" className="space-y-1.5 leading-relaxed">
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) {
+          return <div key={idx} className="h-1" />;
+        }
+
+        const bulletMatch = line.match(/^(?:•|-|\*)\s+(.*)$/);
+        if (bulletMatch) {
+          return (
+            <div key={idx} className="flex items-start gap-2 ps-1">
+              <span className="text-accent-cyan font-bold mt-0.5 select-none">•</span>
+              <span className="flex-1 text-slate-200">
+                {renderInlineFormatting(bulletMatch[1])}
+              </span>
+            </div>
+          );
+        }
+
+        return (
+          <p key={idx} className="text-slate-200">
+            {renderInlineFormatting(line)}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
 
 function detectLanguage(text: string): 'ar' | 'darija' | 'en' | 'fr' {
   const hasArabicScript = /[\u0600-\u06FF]/.test(text);
@@ -51,12 +120,16 @@ function detectLanguage(text: string): 'ar' | 'darija' | 'en' | 'fr' {
     return darijaWords.test(text) ? 'darija' : 'ar';
   }
   const lower = text.toLowerCase();
-  const enWords = /\b(what|who|how|projects|skills|resume|cv|experience|internship|available|tell|about|hello|hi)\b/;
+  const enWords =
+    /\b(what|who|how|projects|skills|resume|cv|experience|internship|available|tell|about|hello|hi)\b/;
   if (enWords.test(lower)) return 'en';
   return 'fr';
 }
 
-function getLocalFallbackReply(userText: string): { content: string; actionType?: ChatMessage['actionType'] } {
+function getLocalFallbackReply(userText: string): {
+  content: string;
+  actionType?: ChatMessage['actionType'];
+} {
   const lang = detectLanguage(userText);
   const q = userText.toLowerCase();
 
@@ -64,71 +137,35 @@ function getLocalFallbackReply(userText: string): { content: string; actionType?
     if (lang === 'ar') {
       return {
         content:
-          "مشروع FolioMind هو منصة SaaS متكاملة لتحليل والبحث في المستندات الطويلة (AR/FR/EN) باستعمال Hybrid RAG (RRF) و OCR Vision و Gemini API مع استشهاد دقيق بأرقام الصفحات. تم تطويره بـ Python, FastAPI, React, TypeScript, PostgreSQL (pgvector) و Docker، وهو منشور على folio-mind-eight.vercel.app.",
+          "مشروع **FolioMind** هو منصة SaaS متكاملة لتحليل والبحث في المستندات الطويلة (AR/FR/EN) باستعمال **Hybrid RAG (RRF)** و **OCR Vision** و **Gemini API** مع استشهاد دقيق بأرقام الصفحات.\n• التقنيات: **Python**, **FastAPI**, **React**, **TypeScript**, **PostgreSQL (pgvector)** و **Docker**.",
         actionType: 'projects',
       };
     }
     if (lang === 'darija') {
       return {
         content:
-          "FolioMind هو واحد المنصة SaaS ذكية دارها طه باش تحلل وتهضر مع ملفات PDF طويلة بالفرنسية والعربية والإنجليزية. خدامة بـ Hybrid RAG (RRF) و OCR Vision و Gemini API وكتعطيك الإجابة بالصفحة الدقيقة ديالها. مبنية بـ FastAPI و React و PostgreSQL (pgvector) و Docker.",
+          "**FolioMind** هو واحد المنصة SaaS ذكية دارها طه باش تحلل وتهضر مع ملفات PDF طويلة بالفرنسية والعربية والإنجليزية.\n• خدام بـ **Hybrid RAG (RRF)** و **OCR Vision** و **Gemini API** وكيعطيك الإجابة بالصفحة الدقيقة ديالها.\n• مبني بـ **FastAPI**, **React**, **PostgreSQL (pgvector)** و **Docker**.",
         actionType: 'projects',
       };
     }
     if (lang === 'en') {
       return {
         content:
-          "FolioMind is a multilingual SaaS platform (AR/FR/EN) built with Python, FastAPI, React, TypeScript, PostgreSQL (pgvector), and Docker. It leverages Hybrid RAG (RRF), Vision OCR, and the Gemini API to query long documents with exact page citations, summaries, mind maps, quizzes, and PDF/Word/Markdown exports.",
+          "**FolioMind** is a multilingual SaaS platform (AR/FR/EN) built with **Python**, **FastAPI**, **React**, **TypeScript**, **PostgreSQL (pgvector)**, and **Docker**.\n• Leverages **Hybrid RAG (RRF)**, **Vision OCR**, and the **Gemini API** for exact page citations, summaries, mind maps, and quizzes.",
         actionType: 'projects',
       };
     }
     return {
       content:
-        "FolioMind est une plateforme SaaS multilingue (AR/FR/EN) conçue avec Python, FastAPI, React, TypeScript, PostgreSQL (pgvector) et Docker. Elle combine un pipeline RAG Hybride (RRF), OCR Vision et l'API Gemini pour interroger des documents longs avec citations exactes par page, résumés, cartes mentales et quiz interactifs.",
+        "**FolioMind** est une plateforme SaaS multilingue (AR/FR/EN) conçue avec **Python**, **FastAPI**, **React**, **TypeScript**, **PostgreSQL (pgvector)** et **Docker**.\n• Combine un pipeline **RAG Hybride (RRF)**, **OCR Vision** et l'**API Gemini** avec citations exactes par page, résumés, cartes mentales et quiz.",
       actionType: 'projects',
     };
   }
 
-  if (q.includes('hydro') || q.includes('barrage') || q.includes('fraud') || q.includes('soc') || q.includes('ml')) {
-    if (lang === 'ar' || lang === 'darija') {
-      return {
-        content:
-          "أنجز طه مشروعين بارزين في Machine Learning:\n• HYDRO-MAROC : نظام تنبؤ بالإجهاد المائي لـ 16 سداً مغربياً بدقة R² = 0,9991 (J+30) باستعمال ACP و SMOTE وتصور 3D WebGL مع واجهة C# .NET 8 (WPF).\n• FraudShield SOC : نظام هجين لكشف الاحتيال البنكي على 284,807 معاملة بمعدل Recall 97,97% وتقليص الخسائر بـ 88,4% مع تفسير SHAP Waterfall وامتثال Loi 09-08.",
-        actionType: 'projects',
-      };
-    }
-    if (lang === 'en') {
-      return {
-        content:
-          "Taha built two flagship ML & Decision Support systems:\n• HYDRO-MAROC: Predictive water-stress platform for 16 Moroccan dams (R² = 0.9991 at J+30, ACP, SMOTE F1 = 99.72%) with 3D WebGL visualization and a C# .NET 8 (WPF) desktop interface.\n• FraudShield SOC: Hybrid banking fraud detection across 284,807 transactions achieving 97.97% recall, -88.4% loss reduction, SHAP Waterfall XAI, and Loi 09-08 compliance.",
-        actionType: 'projects',
-      };
-    }
+  if (lang === 'darija') {
     return {
       content:
-        "Taha a développé deux systèmes majeurs en Machine Learning & Aide à la Décision :\n• HYDRO-MAROC : Prévision du stress hydrique de 16 barrages marocains à J+30 (R² = 0,9991, ACP, SMOTE F1 = 99,72%) avec visualisation 3D WebGL et interface C# .NET 8 (WPF).\n• FraudShield SOC : Détection hybride de fraude sur 284 807 transactions (Recall 97,97%, -88,4% de pertes financières), explicabilité SHAP Waterfall, API FastAPI sécurisée et conformité Loi 09-08.",
-      actionType: 'projects',
-    };
-  }
-
-  if (q.includes('cv') || q.includes('stage') || q.includes('contact') || q.includes('expérience') || q.includes('experience') || q.includes('تدريب') || q.includes('سيرة')) {
-    if (lang === 'ar' || lang === 'darija') {
-      return {
-        content:
-          "طه طالب مهندس في السنة الثانية من سلك المهندسين (CI2) بمدرسة ISMAGI بالرباط، تخصص Intelligence Artificielle & Data Science. أنجز تدريباً تقنياً في وزارة إعداد التراب الوطني والتعمير والإسكان وسياسة المدينة (Laravel, React, MinIO, Docker). يمكنك تحميل سيرته الذاتية أو التواصل معه مباشرة.",
-        actionType: 'cv',
-      };
-    }
-    if (lang === 'en') {
-      return {
-        content:
-          "Taha is a 4th-year (CI2) Computer Engineering student at ISMAGI Rabat specializing in Artificial Intelligence & Data Science. He completed a Full-Stack engineering internship at the Ministry of Housing & Urban Planning (Laravel, React, MinIO, Docker). You can download his CV or reach out via email at jamalidrissitaha07@gmail.com.",
-        actionType: 'cv',
-      };
-    }
-    return {
-      content:
-        "Taha est élève ingénieur en 2ème année du cycle d'ingénieur (CI2) à l'ISMAGI Rabat, spécialisé en Intelligence Artificielle & Data Science. Il a réalisé un stage technique Full-Stack au Ministère de l'Aménagement du Territoire National, de l'Urbanisme, de l'Habitat et de la Politique de la Ville (Laravel, React, MinIO, Docker).",
+        "محمد طه جمال الإدريسي هو طالب مهندس فـ السنة الثانية من سلك المهندسين (CI2) بمدرسة **ISMAGI Rabat**، متخصص فـ **Intelligence Artificielle & Data Science** وتطوير **Full-Stack**.\n• من أبرز مشاريعو: **FolioMind**، **HYDRO-MAROC**، و **FraudShield SOC**.\n• تقدر تسولني على أي مشروع بالتفصيل أو تيليشارجي الـ CV ديالو مباشرة.",
       actionType: 'cv',
     };
   }
@@ -136,27 +173,22 @@ function getLocalFallbackReply(userText: string): { content: string; actionType?
   if (lang === 'ar') {
     return {
       content:
-        "محمد طه جمال الإدريسي طالب مهندس في سلك المهندسين (CI2) بـ ISMAGI بالرباط، متخصص في Intelligence Artificielle & Data Science وتطوير Full-Stack (Python, FastAPI, React, C# .NET 8, Laravel, Docker). يمكنك سؤالي عن مشاريعه مثل FolioMind و HYDRO-MAROC و FraudShield SOC.",
-      actionType: 'projects',
-    };
-  }
-  if (lang === 'darija') {
-    return {
-      content:
-        "محمد طه جمال الإدريسي طالب مهندس فـ ISMAGI بالرباط، تخصص Intelligence Artificielle & Data Science وتطوير Full-Stack (Python, FastAPI, React, C# .NET 8, Laravel, Docker). سولني على أي مشروع بحال FolioMind أو HYDRO-MAROC أو FraudShield SOC، ولا تيليشارجي الـ CV ديالو مباشرة.",
+        "محمد طه جمال الإدريسي طالب مهندس في سلك المهندسين (CI2) بمدرسة **ISMAGI Rabat**، متخصص في **Intelligence Artificielle & Data Science** وتطوير **Full-Stack** (**Python**, **FastAPI**, **React**, **C# .NET 8**, **Laravel**, **Docker**).\n• يمكنك سؤالي عن مشاريعه مثل **FolioMind** و **HYDRO-MAROC** و **FraudShield SOC**.",
       actionType: 'cv',
     };
   }
+
   if (lang === 'en') {
     return {
       content:
-        "Mohamed Taha Jamal Idrissi is a Computer Engineering student (CI2) at ISMAGI Rabat specializing in Artificial Intelligence, Data Science, and Full-Stack Development (Python, FastAPI, React, C# .NET 8, Laravel, Docker). Feel free to ask about FolioMind, HYDRO-MAROC, FraudShield SOC, or download his CV.",
+        "**Mohamed Taha Jamal Idrissi** is a 4th-year (CI2) Computer Engineering student at **ISMAGI Rabat** specializing in **Artificial Intelligence**, **Data Science**, and **Full-Stack Development** (**Python**, **FastAPI**, **React**, **C# .NET 8**, **Laravel**, **Docker**).",
       actionType: 'cv',
     };
   }
+
   return {
     content:
-      "Mohamed Taha Jamal Idrissi est élève ingénieur (CI2) à l'ISMAGI Rabat, spécialisé en Intelligence Artificielle, Data Science et Développement Full-Stack (Python, FastAPI, React, C# .NET 8, Laravel, Docker). N'hésitez pas à m'interroger sur ses projets (FolioMind, HYDRO-MAROC, FraudShield SOC) ou à consulter son CV.",
+      "**Mohamed Taha Jamal Idrissi** est élève ingénieur (CI2) à l'**ISMAGI Rabat**, spécialisé en **Intelligence Artificielle**, **Data Science** et **Développement Full-Stack** (**Python**, **FastAPI**, **React**, **C# .NET 8**, **Laravel**, **Docker**).\n• N'hésitez pas à m'interroger sur **FolioMind**, **HYDRO-MAROC**, **FraudShield SOC** ou à télécharger son CV.",
     actionType: 'cv',
   };
 }
@@ -208,7 +240,13 @@ export default function CareerTwinChat() {
     const lower = text.toLowerCase();
     if (lower.includes('cv') || lower.includes('curriculum') || lower.includes('سيرة')) return 'cv';
     if (lower.includes('contact') || lower.includes('email') || lower.includes('تواصل')) return 'contact';
-    if (lower.includes('foliomind') || lower.includes('hydro') || lower.includes('fraud') || lower.includes('projet')) {
+    if (
+      lower.includes('foliomind') ||
+      lower.includes('hydro') ||
+      lower.includes('fraud') ||
+      lower.includes('projet') ||
+      lower.includes('مشاريع')
+    ) {
       return 'projects';
     }
     return undefined;
@@ -276,7 +314,7 @@ export default function CareerTwinChat() {
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
       {/* Chat Window */}
       {isOpen && (
-        <div className="mb-3 w-[calc(100vw-2.5rem)] sm:w-[400px] h-[520px] max-h-[80vh] rounded-2xl glass-panel-strong border border-accent-cyan/30 shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div className="mb-3 w-[calc(100vw-2.5rem)] sm:w-[410px] h-[530px] max-h-[82vh] rounded-2xl glass-panel-strong border border-accent-cyan/30 shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
           {/* Header */}
           <div className="px-4 py-3.5 bg-gradient-to-r from-[#0d1333] via-[#131842] to-[#0d1333] border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -329,13 +367,16 @@ export default function CareerTwinChat() {
                 }`}
               >
                 <div
-                  className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-line ${
+                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] ${
                     msg.role === 'user'
                       ? 'bg-gradient-to-r from-accent-cyan to-accent-purple text-white rounded-br-sm shadow-md'
                       : 'bg-white/[0.06] text-slate-200 border border-white/10 rounded-bl-sm'
                   }`}
                 >
-                  {msg.content}
+                  <FormattedMessage
+                    content={msg.content}
+                    isUser={msg.role === 'user'}
+                  />
 
                   {/* Contextual Smart Action Button */}
                   {msg.role === 'assistant' && msg.actionType === 'cv' && (
@@ -379,7 +420,7 @@ export default function CareerTwinChat() {
               </div>
             ))}
 
-            {/* Quick Prompt Chips (shown when conversation just started) */}
+            {/* Quick Prompt Chips */}
             {messages.length === 1 && !isLoading && (
               <div className="pt-1 flex flex-wrap gap-1.5">
                 {QUICK_PROMPTS.map((item) => (
@@ -412,6 +453,7 @@ export default function CareerTwinChat() {
           >
             <input
               type="text"
+              dir="auto"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Posez une question sur Taha..."
