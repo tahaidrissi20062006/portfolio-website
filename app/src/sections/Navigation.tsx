@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Code2 } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Accueil', href: '#hero' },
@@ -49,13 +49,17 @@ export default function Navigation() {
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, '#hero')}
-            className="flex items-center gap-2 group"
+            className="flex items-center gap-3 group"
           >
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center">
-              <Code2 className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-xl overflow-hidden border border-accent-cyan/30 bg-[#0a0e27] shadow-md group-hover:border-accent-cyan/70 transition-all duration-300">
+              <img
+                src="/images/logo.png"
+                alt="Taha Idrissi Logo"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
             </div>
             <span className="font-display font-bold text-xl text-white group-hover:text-accent-cyan transition-colors">
-              Taha<span className="text-accent-cyan">.dev</span>
+              Taha<span className="text-accent-cyan">.ai</span>
             </span>
           </a>
 
