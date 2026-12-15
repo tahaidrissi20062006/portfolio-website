@@ -17,7 +17,9 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-8"
         >
           <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          <span className="text-sm text-slate-300">Élève Ingénieur • Rabat / Témara</span>
+          <span className="text-sm text-slate-300">
+            Élève Ingénieur IA & Full-Stack • Rabat / Témara
+          </span>
         </motion.div>
 
         {/* Main Title */}
@@ -38,16 +40,17 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="text-lg sm:text-xl text-slate-300 mb-4 max-w-2xl mx-auto font-medium"
         >
-          Développeur Full-Stack & Élève Ingénieur en Génie Informatique
+          Élève Ingénieur en Intelligence Artificielle, Data Science & Développement Full-Stack
         </motion.p>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="text-slate-400 mb-10 max-w-xl mx-auto"
+          className="text-slate-400 mb-10 max-w-2xl mx-auto"
         >
-          Conception d'applications web modernes (Laravel, React, ASP.NET), architectures logicielles et administration réseau
+          Conception de systèmes intelligents (RAG, Machine Learning, XAI) et d'applications
+          modernes (Python, FastAPI, React, .NET 8, Laravel, Docker)
         </motion.p>
 
         {/* Social Links */}
@@ -67,7 +70,6 @@ export default function Hero() {
             <Github className="w-5 h-5" />
           </a>
           <a
-            // ضع رابط حسابك العام هنا مثل: https://www.linkedin.com/in/mohamed-taha-jamal-idrissi
             href="https://www.linkedin.com/in/VOTRE-IDENTIFIANT"
             target="_blank"
             rel="noopener noreferrer"

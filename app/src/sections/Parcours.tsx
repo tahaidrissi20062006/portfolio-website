@@ -34,14 +34,14 @@ const PARCOURS_DATA: TimelineItem[] = [
   {
     id: 2,
     type: 'education',
-    badge: 'Formation Ingénieur',
-    title: "Cycle d'Ingénieur en Génie Informatique (CI2)",
+    badge: 'Spécialisation IA',
+    title: "Cycle d'Ingénieur en Génie Informatique (CI2) — Option IA",
     organization: "ISMAGI — Institut Supérieur de Management et d'Ingénierie",
     location: 'Hay Riad, Rabat',
     period: '2025 – Présent',
     description:
-      "Approfondissement en génie logiciel, développement Full-Stack, systèmes distribués, bases de données avancées, intelligence artificielle et administration réseau.",
-    highlights: ['Génie Logiciel', 'Systèmes Distribués', 'IA & Data', 'Réseaux'],
+      "Spécialisation en Intelligence Artificielle & Data Science : Machine Learning, Deep Learning, LLM/RAG, explicabilité XAI, systèmes distribués, génie logiciel et administration réseau.",
+    highlights: ['Intelligence Artificielle', 'Machine Learning & XAI', 'Génie Logiciel', 'Systèmes Distribués'],
     icon: GraduationCap,
     color: 'from-accent-purple to-pink-500',
   },

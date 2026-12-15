@@ -9,9 +9,9 @@ interface WordData {
 }
 
 const SKILLS = [
-  'Laravel', 'PHP', 'React', 'TypeScript', 'C#', 'ASP.NET',
-  'C++', 'Python', 'MySQL', 'SQL Server', 'Docker', 'Git',
-  'Node.js', 'Tailwind', 'Three.js', 'Cisco', 'Wireshark', 'MVC',
+  'Python', 'FastAPI', 'RAG / LLM', 'Scikit-Learn', 'React', 'TypeScript',
+  'C# .NET 8', 'Docker', 'PostgreSQL', 'Laravel', 'XAI / SHAP', 'SMOTE',
+  'Three.js', 'MySQL', 'MinIO', 'Git', 'C++', 'Cisco',
 ];
 
 function createTextTexture(text: string, isHovered: boolean): THREE.CanvasTexture {

@@ -2,32 +2,32 @@ import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { useScroll, useTransform } from 'framer-motion';
 import WordCloud from '../components/WordCloud';
-import { Cpu, Globe, Database, Network } from 'lucide-react';
+import { Brain, Cpu, Globe, Database } from 'lucide-react';
 
 const SKILL_CATEGORIES = [
   {
+    icon: Brain,
+    title: 'IA & Data Science',
+    skills: ['Machine Learning', 'RAG / LLMs', 'Gemini API', 'SHAP / XAI', 'ACP & SMOTE', 'OCR Vision', 'Pandas / NumPy'],
+    color: 'from-violet-500 to-fuchsia-500',
+  },
+  {
     icon: Cpu,
-    title: 'Langages',
-    skills: ['PHP', 'C++', 'C#', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
+    title: 'Langages & Backend',
+    skills: ['Python', 'FastAPI', 'C# (.NET 8)', 'PHP / Laravel', 'C++', 'Java', 'TypeScript', 'SQL'],
     color: 'from-cyan-500 to-blue-500',
   },
   {
     icon: Globe,
-    title: 'Web & Frameworks',
-    skills: ['Laravel', 'React', 'ASP.NET', 'Node.js', 'Tailwind', 'HTML/CSS'],
+    title: 'Web, Desktop & 3D',
+    skills: ['React', 'WPF', 'Tailwind CSS', 'Three.js / WebGL', 'ASP.NET MVC', 'Node.js'],
     color: 'from-purple-500 to-pink-500',
   },
   {
     icon: Database,
-    title: 'Bases de données & DevOps',
-    skills: ['MySQL', 'SQL Server', 'SQLite', 'Docker', 'Git / GitHub'],
+    title: 'Data, DevOps & Réseaux',
+    skills: ['PostgreSQL (pgvector)', 'MySQL', 'SQL Server', 'Docker', 'MinIO', 'Git / GitHub', 'Cisco / Wireshark'],
     color: 'from-emerald-500 to-teal-500',
-  },
-  {
-    icon: Network,
-    title: 'Réseaux & Systèmes',
-    skills: ['Cisco', 'Wireshark', 'Packet Tracer', 'TCP/IP', 'VLAN', 'OSPF'],
-    color: 'from-orange-500 to-red-500',
   },
 ];
 
@@ -94,8 +94,8 @@ export default function Skills() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-slate-400 max-w-2xl mx-auto"
           >
-            Un éventail de technologies maîtrisées, du développement logiciel
-            à l'administration réseau et le déploiement.
+            Un écosystème complet allant de l'Intelligence Artificielle et la Data Science
+            au développement Full-Stack, la conteneurisation et les réseaux.
           </motion.p>
         </div>
 

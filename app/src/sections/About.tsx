@@ -3,9 +3,9 @@ import { useRef } from 'react';
 import { User, GraduationCap, Target, Code2 } from 'lucide-react';
 
 const STATS = [
-  { icon: Code2, label: 'Projets', value: '5+' },
+  { icon: Code2, label: 'Projets Réalisés', value: '8+' },
   { icon: GraduationCap, label: 'Formations & Stages', value: '3' },
-  { icon: Target, label: 'Technologies', value: '20+' },
+  { icon: Target, label: 'Technologies', value: '25+' },
 ];
 
 export default function About() {
@@ -76,20 +76,20 @@ export default function About() {
             {/* Bio Content */}
             <div className="flex-1 text-center lg:text-left">
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-4">
-                Élève Ingénieur en Génie Informatique & Développeur Full-Stack
+                Élève Ingénieur en Intelligence Artificielle & Développement Full-Stack
               </h3>
               <p className="text-slate-400 leading-relaxed mb-6">
-                Actuellement en 2ème année du cycle d'ingénieur (CI2) à l'ISMAGI Rabat,
-                je conçois et développe des applications web et logicielles complètes.
-                Mon parcours combine une solide maîtrise du développement Full-Stack
-                (Laravel, React, ASP.NET Core, C++) avec des compétences en administration
-                réseau (Cisco, Wireshark) et conteneurisation Docker.
+                Actuellement en 2ème année du cycle d'ingénieur (CI2) à l'ISMAGI Rabat avec une
+                spécialisation en Intelligence Artificielle & Data Science, je conçois des solutions
+                intelligentes de bout en bout : architectures RAG multimodales, modèles prédictifs
+                explicables (XAI) et applications web et desktop modernes (Python, FastAPI, React,
+                C# .NET 8, Laravel, Docker).
               </p>
               <p className="text-slate-400 leading-relaxed mb-8">
-                Fort d'un stage technique réalisé au sein du Ministère de l'Aménagement
-                du Territoire National, de l'Urbanisme, de l'Habitat et de la Politique
-                de la Ville, je m'intéresse également à l'intelligence artificielle et à
-                l'analyse de données pour bâtir des solutions performantes et évolutives.
+                Fort d'un stage technique réalisé au sein de la Division des Systèmes d'Information
+                du Ministère de l'Aménagement du Territoire National, de l'Urbanisme, de l'Habitat
+                et de la Politique de la Ville, j'allie rigueur d'architecture logicielle, sécurité
+                des données et valorisation décisionnelle par l'IA.
               </p>
 
               {/* Stats */}
