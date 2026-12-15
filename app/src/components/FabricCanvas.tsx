@@ -53,9 +53,11 @@ function FabricMesh({ isActive }: { isActive: boolean }) {
   const lastScrollRef = useRef(0);
   const { viewport } = useThree();
 
-  const texture = useTexture('/images/nebula-texture.jpg');
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.RepeatWrapping;
+  const texture = useTexture('/images/nebula-texture.jpg', (loadedTexture) => {
+    loadedTexture.wrapS = THREE.RepeatWrapping;
+    loadedTexture.wrapT = THREE.RepeatWrapping;
+    loadedTexture.needsUpdate = true;
+  });
 
   const uniforms = useMemo(
     () => ({

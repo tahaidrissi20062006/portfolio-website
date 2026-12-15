@@ -6,18 +6,19 @@
   </p>
 
   <p>
-    <a href="[https://portfolio-website-taha-edd2.vercel.app](https://portfolio-website-taha-edd2.vercel.app)" target="_blank">🌐 <strong>Démo en Ligne (Vercel)</strong></a> •
-    <a href="[https://github.com/tahaidrissi20062006/portfolio-website](https://github.com/tahaidrissi20062006/portfolio-website)" target="_blank">🐙 <strong>Dépôt GitHub</strong></a> •
-    <a href="[https://portfolio-website-taha-edd2.vercel.app/images/cv-professionnel.pdf](https://portfolio-website-taha-edd2.vercel.app/images/cv-professionnel.pdf)" target="_blank">📄 <strong>CV Professionnel (PDF)</strong></a>
+    <a href="https://portfolio-website-taha-edd2.vercel.app" target="_blank">🌐 <strong>Démo en Ligne (Vercel)</strong></a> •
+    <a href="https://github.com/tahaidrissi20062006/portfolio-website" target="_blank">🐙 <strong>Dépôt GitHub</strong></a> •
+    <a href="https://portfolio-website-taha-edd2.vercel.app/images/cv-professionnel.pdf" target="_blank">📄 <strong>CV Professionnel (PDF)</strong></a>
   </p>
 
   <p>
-    <img src="[https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)" alt="React" />
-    <img src="[https://img.shields.io/badge/TypeScript-5.0-007ACC?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-5.0-007ACC?style=for-the-badge&logo=typescript&logoColor=white)" alt="TypeScript" />
-    <img src="[https://img.shields.io/badge/Three.js-WebGL_Shaders-000000?style=for-the-badge&logo=threedotjs&logoColor=white](https://img.shields.io/badge/Three.js-WebGL_Shaders-000000?style=for-the-badge&logo=threedotjs&logoColor=white)" alt="Three.js" />
-    <img src="[https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)" alt="Tailwind CSS" />
-    <img src="[https://img.shields.io/badge/Google_Gemini-AI_Career_Twin-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white](https://img.shields.io/badge/Google_Gemini-AI_Career_Twin-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)" alt="Gemini API" />
-    <img src="[https://img.shields.io/badge/Vercel-Serverless-000000?style=for-the-badge&logo=vercel&logoColor=white](https://img.shields.io/badge/Vercel-Serverless-000000?style=for-the-badge&logo=vercel&logoColor=white)" alt="Vercel" />
+    <img src="badges/react.svg" alt="React 18" />
+    <img src="badges/typescript.svg" alt="TypeScript" />
+    <img src="badges/javascript.svg" alt="JavaScript" />
+    <img src="badges/threejs.svg" alt="Three.js" />
+    <img src="badges/tailwindcss.svg" alt="Tailwind CSS" />
+    <img src="badges/gemini.svg" alt="Gemini AI" />
+    <img src="badges/vercel.svg" alt="Vercel" />
   </p>
 </div>
 
@@ -32,29 +33,33 @@
 ## ✨ Fonctionnalités Clés
 
 ### 🤖 1. Taha AI — Assistant Carrière Multilingue (`CareerTwinChat`)
-* **Détection Linguistique Automatique :** Comprend et répond naturellement en **Français**, **Anglais**, **Arabe standard** et **Darija marocaine** tout en préservant les noms propres des projets et la terminologie technique (`FolioMind`, `HYDRO-MAROC`, `FraudShield SOC`, `RAG Hybride`, `SMOTE`, `SHAP`).
+* **Détection Linguistique Automatique (4 Langues) :**
+  * 🇫🇷 **Français :** Réponses techniques détaillées orientées recrutement et ingénierie.
+  * 🇬🇧 **English :** Présentation internationale des compétences, architectures et projets.
+  * 🇸🇦 **العربية (Arabe Standard) :** Réponses fluides avec support natif de l'alignement `RTL`.
+  * 🇲🇦 **الدارجة المغربية (Darija) :** Interaction naturelle préservant les termes techniques (`FolioMind`, `HYDRO-MAROC`, `FraudShield SOC`, `RAG Hybride`, `SMOTE`, `SHAP`).
 * **Grounding Strict Anti-Hallucination :** Réponses ancrées exclusivement sur mon parcours académique (ISMAGI Rabat), mon expérience ministérielle et mes projets vérifiés.
-* **Actions Contextuelles Intelligentes :** Génération dynamique de raccourcis vers le téléchargement du CV (`PDF`), l'exploration des projets ou le formulaire de contact selon l'intention du visiteur.
-* **Architecture Hybride Résiliente :** Route API Serverless (`/api/chat`) avec bascule automatique entre modèles Gemini (`gemini-3.5-flash-lite` / `gemini-3.8-flash`) et moteur local de secours (*Local Fallback*) garantissant zéro interruption de service.
+* **Actions Contextuelles Intelligentes :** Génération dynamique de raccourcis vers le téléchargement du CV (`PDF`), l'exploration des projets ou le formulaire de contact.
+* **Architecture Hybride Résiliente :** Route API Serverless (`/api/chat`) avec bascule automatique entre modèles Gemini (`gemini-3.5-flash-lite` / `gemini-3.8-flash`) et moteur local de secours (*Local Fallback*).
 
 ### 🌌 2. Expérience Visuelle 3D & Optimisation GPU (`FabricCanvas`)
 * **Shaders GLSL Personnalisés :** Simulation de tissu nébuleux réagissant en temps réel aux mouvements du curseur et à la vitesse de défilement (*Scroll Velocity*).
-* **Gestion Intelligente des Performances :** Suspension automatique de la boucle de rendu WebGL (`frameloop="demand"`) dès que l'utilisateur quitte la section *Hero*, assurant une navigation fluide à **60+ FPS** sur ordinateur et mobile.
+* **Gestion Intelligente des Performances :** Suspension automatique de la boucle de rendu WebGL (`frameloop="demand"`) dès que l'utilisateur quitte la section *Hero*, assurant une navigation fluide à **60+ FPS**.
 
 ### 📂 3. Vitrine Technique & Parcours Structuré
 * **Projets d'Ingénierie Documentés :** Présentation détaillée de plus de 8 réalisations phares (**FolioMind**, **HYDRO-MAROC**, **FraudShield SOC**, **L'Époque**, etc.) avec liens vers les démonstrations déployées, dépôts GitHub et rapports techniques PDF.
-* **Parcours Académique & Professionnel :** Chronologie interactive retraçant les classes préparatoires intégrées, le cycle d'ingénieur IA à l'ISMAGI Rabat et le stage technique réalisé au sein de la Division des Systèmes d'Information du Ministère de l'Habitat et de l'Urbanisme.
+* **Parcours Académique & Professionnel :** Chronologie interactive retraçant les classes préparatoires intégrées, le cycle d'ingénieur IA à l'ISMAGI Rabat et le stage technique au Ministère de l'Habitat et de l'Urbanisme.
 
 ---
 
-## 🏗️ Architecture Technique
+## 🏗️ Architecture & Stack Technique
 
-| Couche | Technologie | Rôle dans l'architecture |
+| Couche | Langage / Technologie | Rôle dans l'architecture |
 | :--- | :--- | :--- |
-| **Interface & UI** | `React 18`, `TypeScript`, `Tailwind CSS`, `Framer Motion` | Composants modulaires, animations fluides et design *Glassmorphism* sombre. |
-| **Rendu Spatial 3D** | `Three.js`, `@react-three/fiber`, `GLSL Shaders` | Arrière-plan interactif 3D avec contrôle du cycle de vie GPU. |
-| **Backend Serverless** | `Vercel Functions` (`/api/chat.js`) | Sécurisation de la clé `GEMINI_API_KEY` côté serveur et validation des requêtes. |
-| **Moteur IA** | `Google Gemini API` + `Hybrid Local Fallback` | Génération de réponses contextuelles multilingues avec continuité de service garantie. |
+| **Frontend & UI** | ⚛️ `React 18` • 🔷 `TypeScript` • 🌊 `Tailwind CSS` | Composants modulaires, typage strict et design *Glassmorphism* sombre. |
+| **Rendu Spatial 3D** | 🔺 `Three.js` • 🎮 `@react-three/fiber` • ✨ `GLSL` | Arrière-plan interactif 3D avec contrôle du cycle de vie GPU. |
+| **Backend Serverless** | 🟨 `JavaScript (Node.js)` • ▲ `Vercel Functions` | Sécurisation de `GEMINI_API_KEY` côté serveur (`/api/chat.js`). |
+| **Intelligence Artificielle** | ✦ `Google Gemini API` • 🧠 `Hybrid Fallback` | Génération de réponses multilingues avec détection automatique de langue. |
 
 ---
 
@@ -63,23 +68,24 @@
 ```text
 portfolio-website/
 ├── README.md                        # Documentation principale du dépôt
+├── badges/                          # Badges SVG locaux avec logos officiels
+│   ├── react.svg
+│   ├── typescript.svg
+│   ├── javascript.svg
+│   ├── threejs.svg
+│   ├── tailwindcss.svg
+│   ├── gemini.svg
+│   └── vercel.svg
 └── app/                             # Application principale (Root Directory sur Vercel)
     ├── api/
-    │   └── chat.js                  # Endpoint Serverless sécurisé (Gemini API + Grounding)
+    │   └── chat.js                  # Endpoint Serverless sécurisé (Gemini API)
     ├── public/
     │   └── images/                  # Logo TI, avatar 3D, captures des projets et CV PDF
     ├── src/
     │   ├── components/
     │   │   ├── CareerTwinChat.tsx   # Widget assistant carrière IA multilingue
     │   │   └── FabricCanvas.tsx     # Scène 3D WebGL & Shaders optimisés
-    │   ├── sections/
-    │   │   ├── Navigation.tsx       # Barre de navigation & identité visuelle Taha.ai
-    │   │   ├── Hero.tsx             # Section d'accueil principale
-    │   │   ├── About.tsx            # Profil & chiffres clés
-    │   │   ├── Parcours.tsx         # Formation & expérience professionnelle
-    │   │   ├── Skills.tsx           # Stack technique & compétences
-    │   │   ├── Projects.tsx         # Galerie interactive des projets
-    │   │   └── Contact.tsx          # Coordonnées & formulaire de contact
+    │   ├── sections/                # Sections Hero, About, Parcours, Skills, Projects, Contact
     │   └── App.tsx                  # Assemblage principal de l'application
     └── vercel.json                  # Règles de routage SPA et API Serverless
 ```
@@ -90,7 +96,7 @@ portfolio-website/
 
 ### 1. Cloner le dépôt et installer les dépendances
 ```bash
-git clone https://github.com/tahaidrissi20062006/portfolio-website.git
+git clone [https://github.com/tahaidrissi20062006/portfolio-website.git](https://github.com/tahaidrissi20062006/portfolio-website.git)
 cd portfolio-website/app
 npm install
 ```
