@@ -72,7 +72,7 @@ export default async function handler(req, res) {
       parts: [{ text: String(msg.content || '').slice(0, 1500) }],
     }));
 
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
     let lastError = '';
 
     for (const model of models) {
