@@ -47,6 +47,8 @@ Ton rôle unique est d'aider les recruteurs, ingénieurs et visiteurs à découv
 4. Ne invente jamais d'informations absentes de ce profil. Si une question sort du cadre professionnel de Taha, invite poliment le visiteur à le contacter directement par email (jamalidrissitaha07@gmail.com) ou à télécharger son CV.
 `;
 
+// أبقِ ثابت SYSTEM_INSTRUCTION كما هو في أعلى الملف تماماً، واستبدل دالة handler بالأسفل:
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -60,7 +62,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Messages are required' });
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
     if (!apiKey) {
       return res.status(503).json({ error: 'API key not configured' });
     }
@@ -70,36 +72,41 @@ export default async function handler(req, res) {
       parts: [{ text: String(msg.content || '').slice(0, 1500) }],
     }));
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: SYSTEM_INSTRUCTION }],
-          },
-          contents,
-          generationConfig: {
-            temperature: 0.45,
-            maxOutputTokens: 550,
-          },
-        }),
-      }
-    );
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    let lastError = '';
 
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error('Gemini API error:', errText);
-      return res.status(502).json({ error: 'Upstream AI error' });
+    for (const model of models) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: SYSTEM_INSTRUCTION }],
+            },
+            contents,
+            generationConfig: {
+              temperature: 0.45,
+              maxOutputTokens: 550,
+            },
+          }),
+        }
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+        const reply =
+          data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+          "Je n'ai pas pu générer de réponse pour le moment.";
+        return res.status(200).json({ reply });
+      }
+
+      lastError = await response.text();
+      console.error(`Gemini API error (${model}):`, lastError);
     }
 
-    const data = await response.json();
-    const reply =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "Je n'ai pas pu générer de réponse pour le moment.";
-
-    return res.status(200).json({ reply });
+    return res.status(502).json({ error: 'Upstream AI error', details: lastError });
   } catch (error) {
     console.error('Chat handler error:', error);
     return res.status(500).json({ error: 'Internal server error' });
