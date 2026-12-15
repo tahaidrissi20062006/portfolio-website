@@ -6,6 +6,7 @@ import About from './sections/About';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Contact from './sections/Contact';
+import CareerTwinChat from './components/CareerTwinChat';
 
 const FabricCanvas = lazy(() => import('./components/FabricCanvas'));
 
@@ -40,6 +41,9 @@ export default function App() {
         <Projects />
         <Contact />
       </main>
+
+      {/* Interactive AI Career Twin */}
+      <CareerTwinChat />
     </div>
   );
 }
