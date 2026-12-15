@@ -1,4 +1,4 @@
-import { useRef, useMemo, useEffect } from 'react';
+import { useState, useRef, useMemo, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
@@ -16,7 +16,6 @@ const vertexShader = `
   }
 
   float elevation(float radius, float intensity, vec2 uv) {
-    float time = uTime * 0.1;
     vec2 mousePosition = uMouse * 2.0 - 1.0;
     float mouseCircle = circle(uv, mousePosition, radius);
     float scrollWave = sin(uv.y * 10.0 + uTime) * 0.1 * uScrollSpeed;
@@ -29,9 +28,7 @@ const vertexShader = `
     float elev = elevation(0.2, 0.7, uv);
     newPosition.z += elev;
     vElevation = elev;
-    vec4 modelViewPosition = modelViewMatrix * vec4(newPosition, 1.0);
-    vec4 projectedPosition = projectionMatrix * modelViewPosition;
-    gl_Position = projectedPosition;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(newPosition, 1.0);
     vUv = uv;
   }
 `;
@@ -42,18 +39,17 @@ const fragmentShader = `
   varying float vElevation;
 
   void main() {
-    vec2 uv = vUv;
-    vec4 textureColor = texture2D(uTexture, uv);
+    vec4 textureColor = texture2D(uTexture, vUv);
     float lightIntensity = vElevation * 0.3 + 0.7;
     gl_FragColor = vec4(textureColor.rgb * lightIntensity, 1.0);
   }
 `;
 
-function FabricMesh() {
+function FabricMesh({ isActive }: { isActive: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const mouseRef = useRef({ x: 0.5, y: 0.5 });
   const smoothMouseRef = useRef({ x: 0.5, y: 0.5 });
-  const scrollSpeedRef = useRef(0);
+  const scrollSpeedRef = useRef(1.0);
   const lastScrollRef = useRef(0);
   const { viewport } = useThree();
 
@@ -73,11 +69,13 @@ function FabricMesh() {
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
+      if (!isActive) return;
       mouseRef.current.x = e.clientX / window.innerWidth;
       mouseRef.current.y = 1.0 - e.clientY / window.innerHeight;
     };
 
     const handleScroll = () => {
+      if (!isActive) return;
       const currentScroll = window.scrollY;
       const delta = Math.abs(currentScroll - lastScrollRef.current);
       scrollSpeedRef.current = Math.min(delta * 0.01, 3.0);
@@ -91,54 +89,66 @@ function FabricMesh() {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [isActive]);
 
   useFrame((state) => {
-    if (!meshRef.current) return;
+    if (!meshRef.current || !isActive) return;
     const material = meshRef.current.material as THREE.ShaderMaterial;
 
     material.uniforms.uTime.value = state.clock.elapsedTime;
 
-    // Smooth mouse lerp
     smoothMouseRef.current.x += (mouseRef.current.x - smoothMouseRef.current.x) * 0.1;
     smoothMouseRef.current.y += (mouseRef.current.y - smoothMouseRef.current.y) * 0.1;
     material.uniforms.uMouse.value.set(smoothMouseRef.current.x, smoothMouseRef.current.y);
 
-    // Decay scroll speed
     scrollSpeedRef.current *= 0.95;
     if (scrollSpeedRef.current < 1.0) scrollSpeedRef.current = 1.0;
     material.uniforms.uScrollSpeed.value = scrollSpeedRef.current;
   });
 
-  // Calculate plane size to cover viewport
   const planeWidth = viewport.width * 1.5;
   const planeHeight = viewport.height * 1.5;
 
   return (
     <mesh ref={meshRef} rotation={[-0.2, 0, 0]} position={[0, 0, -2]}>
-      <planeGeometry args={[planeWidth, planeHeight, 50, 50]} />
+      <planeGeometry args={[planeWidth, planeHeight, 24, 24]} />
       <shaderMaterial
         vertexShader={vertexShader}
         fragmentShader={fragmentShader}
         uniforms={uniforms}
         side={THREE.DoubleSide}
-        transparent
       />
     </mesh>
   );
 }
 
 export default function FabricCanvas() {
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
+
+  useEffect(() => {
+    const checkVisibility = () => {
+      const visible = window.scrollY < window.innerHeight * 1.1;
+      setIsHeroVisible((prev) => (prev !== visible ? visible : prev));
+    };
+
+    checkVisibility();
+    window.addEventListener('scroll', checkVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', checkVisibility);
+  }, []);
+
   return (
-    <div className="fixed inset-0 z-0">
+    <div
+      className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-500 ${
+        isHeroVisible ? 'opacity-100' : 'opacity-0'
+      }`}
+    >
       <Canvas
+        frameloop={isHeroVisible ? 'always' : 'demand'}
         camera={{ position: [0, 0, 5], fov: 60 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true }}
+        dpr={1}
+        gl={{ antialias: false, alpha: false, powerPreference: 'high-performance' }}
       >
-        <ambientLight intensity={0.5} />
-        <pointLight position={[10, 10, 10]} intensity={1} />
-        <FabricMesh />
+        <FabricMesh isActive={isHeroVisible} />
       </Canvas>
     </div>
   );
