@@ -12,8 +12,8 @@ const SOCIAL_LINKS = [
   {
     icon: Linkedin,
     label: 'LinkedIn',
-    // ضع رابط حسابك العام هنا مثل: https://www.linkedin.com/in/mohamed-taha-jamal-idrissi
-    href: 'https://www.linkedin.com/in/VOTRE-IDENTIFIANT',
+    
+    href: 'https://www.linkedin.com/in/taha-idrissi-ai',
     color: 'hover:text-[#0A66C2]',
   },
   {
